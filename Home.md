@@ -1,12 +1,12 @@
 Welcome to the tstools wiki!
-tstool is a bunch of tools that enables you to analyse pts, pcr and dts in a ts MPEG2 stream.
-Usually such feature are available with some professional tools : Manzanita, CMA Sencore...
-Unfortunatly "tstool" is an already existing package under Linux. I may consider to change it names.
+>tstool is a bunch of tools that enables you to analyse pts, pcr and dts in a ts MPEG2 stream.
+>Usually such rature are available with some professional tools : Manzanita, CMA Sencore...
+>Unfortunatly "tstool" is an already existing package under Linux. I may consider to change it names.
 
 # cli tools:
 tsmap : to have a basic idea what there is in the file. And how packet are distributed within.
 tscheck : display selected timestamp and diff between consecutive timestamps can be done.
-tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/
+tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/.
 
 # Some commands that has been tested:
     ./tsmap ./ts/audio.ts -pidlist -pidmap
