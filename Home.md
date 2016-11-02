@@ -8,7 +8,7 @@ tsmap : to have a basic idea what there is in the file. And how packet are distr
 tscheck : display selected timestamp and diff between consecutive timestamps can be done.  
 tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/.  
 
-# Some commands that has been tested:
+# Some commands that have been tested:
     ./tsmap ./ts/audio.ts -pidlist -pidmap
 
     ./tscheck ./ts/audio.ts -pidpcr 305 -dur -rate
