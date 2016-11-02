@@ -4,9 +4,9 @@ Usually such rature are available with some professional tools : Manzanita, CMA 
 Unfortunatly "tstool" is an already existing package under Linux. I may consider to change it names.  
 
 # cli tools:
-tsmap : to have a basic idea what there is in the file. And how packet are distributed within.
-tscheck : display selected timestamp and diff between consecutive timestamps can be done.
-tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/.
+tsmap : to have a basic idea what there is in the file. And how packet are distributed within.  
+tscheck : display selected timestamp and diff between consecutive timestamps can be done.  
+tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/.  
 
 # Some commands that has been tested:
     ./tsmap ./ts/audio.ts -pidlist -pidmap
@@ -19,10 +19,10 @@ tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/
     ./tscheck ./ts/audio.ts -pidpcr 305 -delta
 
 # Roadmap:
-Improve the CMakeList to put binary in right directory.
-Improve the CMakeList to include tests.
-Implement some tests using a test framework (to be defined)
+Improve the CMakeList to put binary in right directory.  
+Improve the CMakeList to include tests.  
+Implement some tests using a test framework (to be defined)  
 
 # long term Roadmap:
-Implement a Qt app with QtChart to display some graph.
-Be able to analyse a stream from a socket in live.
+Implement a Qt app with QtChart to display some graph.  
+Be able to analyse a stream from a socket in live.  
