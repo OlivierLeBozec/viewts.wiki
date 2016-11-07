@@ -19,9 +19,9 @@ tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/
     ./tscheck ./ts/audio.ts -pidpcr 305 -delta
 
 # Roadmap:
-Improve the CMakeList to put binary in right directory.  
-Improve the CMakeList to include tests.  
-Implement some tests using a test framework (to be defined)  
+Improve the CMakeList to put binary in right directory. Done 
+Improve the CMakeList to include tests. In Progress  
+Implement some tests using a test framework (to be defined). Google test with CTest 
 
 # long term Roadmap:
 Implement a Qt app with QtChart to display some graph.  
