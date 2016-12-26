@@ -20,9 +20,9 @@ tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/
 
 # Roadmap:
 Improve the CMakeList to put binary in right directory. Done  
-Improve the CMakeList to include tests. In Progress  
-Implement some tests using a test framework (to be defined). Google test with CTest  
+Improve the CMakeList to include tests. Done  
+Implement some tests using a test framework. Done with Google test framework. CTest?  
 
 # long term Roadmap:
-Implement a Qt app with QtChart to display some graph.  
+Implement a Qt app with QtChart to display some graph.  In progress.
 Be able to analyse a stream from a socket in live.  
