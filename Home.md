@@ -24,5 +24,5 @@ Improve the CMakeList to include tests. Done
 Implement some tests using a test framework. Done with Google test framework. CTest?  
 
 # long term Roadmap:
-Implement a Qt app with QtChart to display some graph.  In progress.
+Implement a Qt app with QtChart to display some graph.  In progress. 
 Be able to analyse a stream from a socket in live.  
