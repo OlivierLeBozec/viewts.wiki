@@ -3,6 +3,9 @@ tstool is a bunch of tools that enables you to analyse pts, pcr and dts in a ts 
 Usually such rature are available with some professional tools : Manzanita, CMA Sencore...  
 Unfortunatly "tstool" is an already existing package under Linux. I may consider to change its names.  
 
+# qt tools
+viewTS : show in graphical way the timestamp of a ts stream
+
 # cli tools:
 tsmap : to have a basic idea what there is in the file. And how packet are distributed within.  
 tscheck : display selected timestamp and diff between consecutive timestamps can be done.  
