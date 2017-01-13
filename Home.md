@@ -8,6 +8,10 @@ viewTS : show in graphical way the timestamp of a ts stream
 
 [[https://github.com/OlivierLeBozec/tstools/blob/master/screenshots/pcrjitter.png|alt=octocat]]
 
+[[https://github.com/OlivierLeBozec/tstools/blob/master/screenshots/pcrptsdts.png|alt=octocat]]
+
+[[https://github.com/OlivierLeBozec/tstools/blob/master/screenshots/ptspcr.png|alt=octocat]]
+
 # cli tools:
 tsmap : to have a basic idea what there is in the file. And how packet are distributed within.  
 tscheck : display selected timestamp and diff between consecutive timestamps can be done.  
