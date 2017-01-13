@@ -1,7 +1,14 @@
 Welcome to the tstools wiki!
 tstool is a bunch of tools that enables you to analyse pts, pcr and dts in a ts MPEG2 stream.  
-Usually such rature are available with some professional tools : Manzanita, CMA Sencore...  
+Usually such feature are available with some professional tools : Manzanita, CMA Sencore...  
 Unfortunatly "tstool" is an already existing package under Linux. I may consider to change its names.  
+
+# compile
+To compile first import in Qt top level CMakeLists.txt. It will generate two static libs and cli tools.
+Visual can also be used with proper CMake generator.
+
+Use Qt5.7 with mandatory QChart.
+Then for the Qt app, import the qt_tstools/viewTS.pro. It will generate the viewTS app.
 
 # qt tools
 viewTS : show in graphical way the timestamp of a ts stream
@@ -26,12 +33,3 @@ tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/
     ./tscheck ./ts/audio.ts -pidpcr 305 -pidpts 305 -diff
     ./tscheck ./ts/audio.ts -pidpcr 305 -jitter
     ./tscheck ./ts/audio.ts -pidpcr 305 -delta
-
-# Roadmap:
-Improve the CMakeList to put binary in right directory. Done  
-Improve the CMakeList to include tests. Done  
-Implement some tests using a test framework. Done with Google test framework. CTest?  
-
-# long term Roadmap:
-Implement a Qt app with QtChart to display some graph.  In progress.  
-Be able to analyse a stream from a socket in live.  
