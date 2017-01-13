@@ -6,7 +6,7 @@ Unfortunatly "tstool" is an already existing package under Linux. I may consider
 A set of google tests is implemented in this project for the libs.
 
 # compile
-To compile first import in Qt top level CMakeLists.txt. It will generate two static libs and cli tools.
+To compile first import in Qt top level CMakeLists.txt. It will generate two static libs, the cli tools and a binary for google tests.
 Visual can also be used with proper CMake generator.
 
 Use Qt5.7 with mandatory QChart.
