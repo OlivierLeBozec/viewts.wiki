@@ -3,6 +3,8 @@ tstool is a bunch of tools that enables you to analyse pts, pcr and dts in a ts 
 Usually such feature are available with some professional tools : Manzanita, CMA Sencore...  
 Unfortunatly "tstool" is an already existing package under Linux. I may consider to change its names.  
 
+A set of google tests is implemented in this project for the libs.
+
 # compile
 To compile first import in Qt top level CMakeLists.txt. It will generate two static libs and cli tools.
 Visual can also be used with proper CMake generator.
@@ -24,7 +26,7 @@ tsmap : to have a basic idea what there is in the file. And how packet are distr
 tscheck : display selected timestamp and diff between consecutive timestamps can be done.  
 tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/.  
 
-# Some commands that have been tested:
+# Some commands
     ./tsmap ./ts/audio.ts -pidlist -pidmap
 
     ./tscheck ./ts/audio.ts -pidpcr 305 -dur -rate
