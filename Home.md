@@ -1,35 +1,30 @@
-tsview is a bunch of tools that enables you to analyse pts, pcr and dts in a ts MPEG2 stream.  
-Usually such feature are available with some professional tools : Manzanita, CMA Sencore...  
+Voici un tentative - en français - d'explication des timestamps afin d'utiliser au mieux l'outil viewTS.
+Pourquoi le français! Car les anglophones ont la chance d'avoir pléthore de documentation et de spécification à leur disposition.
 
-A set of google tests is implemented in this project for the libs.
+Les timestamps sont appelés ainsi car ils tamponnent (stamp) le flux audio/video par une donnée temporelle (time).
+De façon périodique l'encodeur inclue ces indicateurs de temps dans les données.
+Les timestamps sont de 3 types : PCR, PTS, DTS.
 
-# compile
-To compile first import in Qt top level CMakeLists.txt. It will generate two static libs, the cli tools and a binary for google tests.
-Visual can also be used with proper CMake generator.
+# PCR
+La référence de temps est le PCR pour un flux audio/video. C'est simplement un compteur qui s’incrémente sur la base d'une horloge à 27MHz. Cette horloge permet de retrouver dans le décodeur la même base de temps que dans l'encodeur. 
 
-Use Qt5.7 with mandatory QChart.
-Then for the Qt app, import the qt_tstools/viewTS.pro. It will generate the viewTS app.
+PCR : Program Clock Reference
 
-# qt tools
-viewTS : show in graphical way the timestamp of a ts stream
+Les PCR sont disponibles dans l'adaptation field du packet TS.
+Très souvent, voire toujours, sur le PID vidéo. Mais ce n'est pas obligatoire.
 
-[[https://github.com/OlivierLeBozec/tstools/blob/master/screenshots/pcrjitter.png|alt=octocat]]
+# DTS et PTS
+Pour la vidéo les indicateurs indiquent le temps ou une image doit être décodée (DTS) et le temps ou elle doit être affichée (PTS). Pour un flux vidéo on a besoin du DTS car les images ne sont pas transmises dans l'ordre. Il faut donc savoir quand les décoder.
 
-[[https://github.com/OlivierLeBozec/tstools/blob/master/screenshots/pcrptsdts.png|alt=octocat]]
+Pour l'audio ou les sous-titres les données sont transmises dans l'ordre donc pas besoin de DTS.
+Les PTS et DTS sont des compteurs qui s’incrémentent sur la base d'un compteur à 90kHz. Ces valeurs se basent sur l'horloge à 27MHz reconstitué dans le décodeur grâce aux PCR.
 
-[[https://github.com/OlivierLeBozec/tstools/blob/master/screenshots/ptspcr.png|alt=octocat]]
+DTS : Decoding timestamp
+PTS : Presentation timestamp
 
-# cli tools:
-tsmap : to have a basic idea what there is in the file. And how packet are distributed within.  
-tscheck : display selected timestamp and diff between consecutive timestamps can be done.  
-tscut : use to reduce size of big ts. I use it to enclose some tests file in ts/.  
+Les DTS sont toujours avant les PTS. Logique.
+Cela permet de façon indirecte de synchroniser les flux entre eux:
+* Synchroniser les audios avec la vidéo.
+* Synchroniser les sous-titres avec la vidéo.
 
-# Some commands
-    ./tsmap ./ts/audio.ts -pidlist -pidmap
-
-    ./tscheck ./ts/audio.ts -pidpcr 305 -dur -rate
-    ./tscheck ./ts/audio.ts -pidpcr 305 -dump
-    ./tscheck ./ts/audio.ts -pidpts 305 -dump
-    ./tscheck ./ts/audio.ts -pidpcr 305 -pidpts 305 -diff
-    ./tscheck ./ts/audio.ts -pidpcr 305 -jitter
-    ./tscheck ./ts/audio.ts -pidpcr 305 -delta
+Les PTS et les DTS se retrouvent dans le PES header.
